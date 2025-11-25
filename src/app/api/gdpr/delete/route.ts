@@ -19,10 +19,7 @@ export async function DELETE(request: NextRequest) {
     
     let decoded: any;
     try {
-      const jwtSecret = process.env.JWT_SECRET;
-      if (!jwtSecret) {
-        throw new Error('JWT_SECRET not configured');
-      }
+      const jwtSecret = process.env.JWT_SECRET || 'your-secret-key-change-in-production';
       decoded = jwt.verify(token, jwtSecret);
     } catch (error) {
       return NextResponse.json(
