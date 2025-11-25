@@ -1,23 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/db';
 import { analyses, evidence } from '@/db/schema';
-import { eq, and } from 'drizzle-orm';
-import { getCurrentUser } from '@/lib/auth';
+import { eq } from 'drizzle-orm';
 
 export async function GET(
   request: NextRequest,
   { params }: { params: { id: string } }
 ) {
   try {
-    // Authentication check
-    const user = await getCurrentUser(request);
-    if (!user) {
-      return NextResponse.json(
-        { error: 'Authentication required', code: 'UNAUTHORIZED' },
-        { status: 401 }
-      );
-    }
-
     const { id } = params;
 
     // Validate ID parameter
@@ -30,14 +20,14 @@ export async function GET(
 
     const analysisId = parseInt(id);
 
-    // Query analysis with user scope
+    // Query analysis
     const analysisResult = await db
       .select()
       .from(analyses)
-      .where(and(eq(analyses.id, analysisId), eq(analyses.userId, user.id)))
+      .where(eq(analyses.id, analysisId))
       .limit(1);
 
-    // Check if analysis exists and belongs to user
+    // Check if analysis exists
     if (analysisResult.length === 0) {
       return NextResponse.json(
         { error: 'Analysis not found', code: 'NOT_FOUND' },
