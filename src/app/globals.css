@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -55,57 +55,58 @@
   
   --font-editorial-serif: 'Libre Baskerville', serif;
   --font-editorial-sans: 'Inter', sans-serif;
+  --font-editorial-mono: 'JetBrains Mono', monospace;
 }
 
 :root {
   --radius: 0.125rem;
   
-  /* Editorial Aether Color System */
+  /* NeoPress Chronicle Color System */
   --editorial-ink: oklch(0.15 0 0);
-  --editorial-paper: oklch(0.98 0.005 85);
+  --editorial-paper: oklch(0.06 0.01 240);
   --editorial-red: oklch(0.55 0.22 25);
-  --editorial-blue: oklch(0.45 0.15 250);
+  --editorial-blue: oklch(0.60 0.18 250);
   --editorial-gold: oklch(0.65 0.15 75);
   --editorial-verified: oklch(0.55 0.18 155);
   --editorial-disputed: oklch(0.55 0.22 25);
   --editorial-neutral: oklch(0.50 0.05 85);
   
   --background: var(--editorial-paper);
-  --foreground: var(--editorial-ink);
-  --card: oklch(0.99 0.002 85);
+  --foreground: oklch(0.96 0.005 85);
+  --card: oklch(0.96 0.005 85);
   --card-foreground: var(--editorial-ink);
-  --popover: oklch(1 0 0);
+  --popover: oklch(0.96 0.005 85);
   --popover-foreground: var(--editorial-ink);
-  --primary: var(--editorial-ink);
-  --primary-foreground: var(--editorial-paper);
-  --secondary: oklch(0.92 0.01 85);
-  --secondary-foreground: var(--editorial-ink);
-  --muted: oklch(0.94 0.01 85);
-  --muted-foreground: oklch(0.45 0 0);
-  --accent: var(--editorial-red);
-  --accent-foreground: oklch(0.99 0 0);
+  --primary: oklch(0.96 0.005 85);
+  --primary-foreground: var(--editorial-ink);
+  --secondary: oklch(0.16 0.01 240);
+  --secondary-foreground: oklch(0.96 0.005 85);
+  --muted: oklch(0.12 0.01 240);
+  --muted-foreground: oklch(0.65 0.01 85);
+  --accent: oklch(0.75 0.18 190);
+  --accent-foreground: var(--editorial-paper);
   --destructive: var(--editorial-disputed);
-  --border: oklch(0.85 0.01 85);
-  --input: oklch(0.88 0.01 85);
-  --ring: var(--editorial-blue);
+  --border: oklch(0.25 0.01 240);
+  --input: oklch(0.18 0.01 240);
+  --ring: oklch(0.75 0.18 190);
   --chart-1: var(--editorial-verified);
   --chart-2: var(--editorial-disputed);
   --chart-3: var(--editorial-neutral);
   --chart-4: var(--editorial-blue);
   --chart-5: var(--editorial-gold);
-  --sidebar: oklch(0.96 0.005 85);
-  --sidebar-foreground: var(--editorial-ink);
-  --sidebar-primary: var(--editorial-ink);
+  --sidebar: oklch(0.10 0.01 240);
+  --sidebar-foreground: oklch(0.96 0.005 85);
+  --sidebar-primary: oklch(0.96 0.005 85);
   --sidebar-primary-foreground: var(--editorial-paper);
-  --sidebar-accent: oklch(0.92 0.01 85);
-  --sidebar-accent-foreground: var(--editorial-ink);
-  --sidebar-border: oklch(0.88 0.01 85);
-  --sidebar-ring: var(--editorial-blue);
+  --sidebar-accent: oklch(0.16 0.01 240);
+  --sidebar-accent-foreground: oklch(0.96 0.005 85);
+  --sidebar-border: oklch(0.22 0.01 240);
+  --sidebar-ring: oklch(0.75 0.18 190);
 }
 
 .dark {
   --editorial-ink: oklch(0.95 0.01 85);
-  --editorial-paper: oklch(0.12 0.01 240);
+  --editorial-paper: oklch(0.06 0.01 240);
   --editorial-red: oklch(0.65 0.20 25);
   --editorial-blue: oklch(0.65 0.15 250);
   --editorial-gold: oklch(0.75 0.12 75);
@@ -169,6 +170,10 @@
     font-family: var(--font-editorial-sans);
   }
   
+  .editorial-mono {
+    font-family: var(--font-editorial-mono);
+  }
+  
   /* Editorial Typography Utilities */
   .headline-xl {
     font-family: var(--font-editorial-serif);
@@ -229,6 +234,117 @@
     opacity: 0.015;
     pointer-events: none;
     z-index: 1;
+  }
+  
+  /* NeoPress Chronicle Animations */
+  
+  /* Layer 1: Floating Newspaper Sheets */
+  .newspaper-sheet {
+    position: absolute;
+    width: 400px;
+    height: 500px;
+    background: linear-gradient(135deg, rgba(245, 244, 240, 0.03) 0%, rgba(245, 244, 240, 0.01) 100%);
+    border: 1px solid rgba(245, 244, 240, 0.08);
+    backdrop-filter: blur(2px);
+    animation: floatPaper 20s ease-in-out infinite;
+  }
+  
+  .newspaper-sheet-1 {
+    top: 10%;
+    left: 5%;
+    animation-delay: 0s;
+  }
+  
+  .newspaper-sheet-2 {
+    top: 50%;
+    right: 10%;
+    animation-delay: 5s;
+  }
+  
+  .newspaper-sheet-3 {
+    bottom: 15%;
+    left: 15%;
+    animation-delay: 10s;
+  }
+  
+  .newspaper-sheet-4 {
+    top: 30%;
+    right: 25%;
+    animation-delay: 15s;
+  }
+  
+  @keyframes floatPaper {
+    0% {
+      transform: translateY(0) rotate(0deg);
+      opacity: 0.3;
+    }
+    50% {
+      transform: translateY(-30px) rotate(2deg);
+      opacity: 0.5;
+    }
+    100% {
+      transform: translateY(0) rotate(0deg);
+      opacity: 0.3;
+    }
+  }
+  
+  /* Layer 2: Scrolling Headlines */
+  .headline-scroll {
+    display: inline-block;
+    white-space: nowrap;
+    animation: scrollLeft 60s linear infinite;
+  }
+  
+  .headline-scroll-reverse {
+    display: inline-block;
+    white-space: nowrap;
+    animation: scrollRight 50s linear infinite;
+  }
+  
+  @keyframes scrollLeft {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+  
+  @keyframes scrollRight {
+    0% {
+      transform: translateX(-50%);
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
+  
+  /* Neon glow effects */
+  .neon-glow {
+    box-shadow: 0 0 10px rgba(99, 232, 255, 0.3),
+                0 0 20px rgba(99, 232, 255, 0.2),
+                0 0 30px rgba(99, 232, 255, 0.1);
+  }
+  
+  .neon-text {
+    text-shadow: 0 0 10px rgba(99, 232, 255, 0.5),
+                 0 0 20px rgba(99, 232, 255, 0.3);
+  }
+  
+  /* Hologram effect */
+  .hologram {
+    background: linear-gradient(135deg, rgba(99, 232, 255, 0.1) 0%, rgba(181, 156, 255, 0.1) 100%);
+    border: 1px solid rgba(99, 232, 255, 0.3);
+    backdrop-filter: blur(10px);
+  }
+  
+  /* Reduce motion support */
+  @media (prefers-reduced-motion: reduce) {
+    .newspaper-sheet,
+    .headline-scroll,
+    .headline-scroll-reverse {
+      animation: none;
+    }
   }
 }
 
