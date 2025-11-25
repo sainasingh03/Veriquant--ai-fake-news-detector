@@ -6,12 +6,12 @@ import Link from "next/link";
 import Masthead from "@/components/editorial/Masthead";
 import HeadlineTicker from "@/components/editorial/HeadlineTicker";
 import PaperCard from "@/components/editorial/PaperCard";
-import PaperFiberBackground from "@/components/PaperFiberBackground";
+import NeoBackground from "@/components/NeoBackground";
 
 export default function Home() {
   return (
     <div className="min-h-screen">
-      <PaperFiberBackground />
+      <NeoBackground />
       <Masthead />
       <HeadlineTicker />
       
@@ -25,12 +25,12 @@ export default function Home() {
               transition={{ duration: 0.8 }}
             >
               <div className="inline-block mb-6">
-                <span className="byline text-sm text-accent">
+                <span className="byline text-sm neon-text">
                   AI-Powered Fact Verification
                 </span>
               </div>
               
-              <h1 className="headline-xl mb-6">
+              <h1 className="headline-xl mb-6 neon-text">
                 Separate Fact from Fiction
               </h1>
               
@@ -44,7 +44,7 @@ export default function Home() {
                   <motion.button
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
-                    className="px-8 py-4 bg-foreground text-background editorial-sans font-semibold flex items-center gap-2 justify-center hover:bg-accent transition-colors"
+                    className="px-8 py-4 bg-accent text-accent-foreground editorial-sans font-semibold flex items-center gap-2 justify-center hover:bg-accent/90 transition-colors neon-glow"
                   >
                     Start Analysis
                     <ArrowRight className="w-5 h-5" />
@@ -55,7 +55,7 @@ export default function Home() {
                   <motion.button
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
-                    className="px-8 py-4 border-2 border-foreground editorial-sans font-semibold hover:bg-foreground hover:text-background transition-colors"
+                    className="px-8 py-4 border-2 border-accent editorial-sans font-semibold hover:bg-accent hover:text-accent-foreground transition-colors"
                   >
                     View Archives
                   </motion.button>
@@ -66,7 +66,7 @@ export default function Home() {
         </section>
 
         {/* Features Section */}
-        <section className="container mx-auto px-4 py-20 border-t-2 border-foreground">
+        <section className="container mx-auto px-4 py-20 border-t-2 border-accent/30">
           <div className="text-center mb-16">
             <h2 className="headline-lg mb-4">How It Works</h2>
             <p className="text-lg editorial-sans text-muted-foreground max-w-2xl mx-auto">
@@ -98,7 +98,7 @@ export default function Home() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.2 }}
               >
-                <PaperCard variant="elevated" className="p-8 h-full">
+                <PaperCard variant="elevated" className="p-8 h-full hologram">
                   <feature.icon className="w-12 h-12 mb-6 text-accent" />
                   <h3 className="headline-md text-xl mb-3">{feature.title}</h3>
                   <p className="editorial-sans text-muted-foreground">
@@ -111,7 +111,7 @@ export default function Home() {
         </section>
 
         {/* Stats Section */}
-        <section className="container mx-auto px-4 py-20 border-t-2 border-foreground">
+        <section className="container mx-auto px-4 py-20 border-t-2 border-accent/30">
           <div className="grid md:grid-cols-4 gap-8 max-w-5xl mx-auto">
             {[
               { value: "94.7%", label: "Accuracy Rate" },
@@ -126,7 +126,7 @@ export default function Home() {
                 transition={{ delay: index * 0.1 }}
                 className="text-center"
               >
-                <div className="headline-lg text-accent mb-2">{stat.value}</div>
+                <div className="headline-lg text-accent mb-2 neon-text">{stat.value}</div>
                 <div className="byline text-xs text-muted-foreground">{stat.label}</div>
               </motion.div>
             ))}
@@ -134,8 +134,8 @@ export default function Home() {
         </section>
 
         {/* CTA Section */}
-        <section className="container mx-auto px-4 py-20 border-t-2 border-foreground">
-          <PaperCard variant="bordered" className="p-12 max-w-3xl mx-auto text-center">
+        <section className="container mx-auto px-4 py-20 border-t-2 border-accent/30">
+          <PaperCard variant="bordered" className="p-12 max-w-3xl mx-auto text-center hologram">
             <h2 className="headline-lg mb-4">Join the Fight Against Misinformation</h2>
             <p className="text-lg editorial-sans text-muted-foreground mb-8">
               Every verification matters. Help us build a more informed digital society.
@@ -144,7 +144,7 @@ export default function Home() {
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="px-10 py-5 bg-accent text-accent-foreground editorial-sans font-bold text-lg"
+                className="px-10 py-5 bg-accent text-accent-foreground editorial-sans font-bold text-lg neon-glow"
               >
                 Verify Your First Claim
               </motion.button>
@@ -154,7 +154,7 @@ export default function Home() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t-4 border-foreground bg-secondary/30 mt-20">
+      <footer className="border-t-4 border-accent/30 bg-secondary/30 mt-20">
         <div className="container mx-auto px-4 py-8">
           <div className="text-center text-sm editorial-sans text-muted-foreground">
             <p>&copy; 2024 VERIQUANT. All rights reserved.</p>
