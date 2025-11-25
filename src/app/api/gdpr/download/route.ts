@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/db';
 import { users, analyses, evidence } from '@/db/schema';
 import { eq } from 'drizzle-orm';
-import * as jwt from 'jsonwebtoken';
+import jwt from 'jsonwebtoken';
 
 export async function GET(request: NextRequest) {
   try {

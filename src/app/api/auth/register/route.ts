@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/db';
 import { users } from '@/db/schema';
 import { eq } from 'drizzle-orm';
-import * as bcrypt from 'bcrypt';
+import bcrypt from 'bcrypt';
 
 export async function POST(request: NextRequest) {
   try {
