@@ -13,7 +13,6 @@ export default function NeoBackground() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    // Set canvas size
     const resize = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
@@ -21,196 +20,47 @@ export default function NeoBackground() {
     resize();
     window.addEventListener("resize", resize);
 
-    // Layer 4: Ink Dust Particles (now cyan/accent colored)
-    const inkParticles: Array<{
+    // Floating paper dust particles
+    const paperDust: Array<{
       x: number;
       y: number;
       size: number;
       speed: number;
       opacity: number;
-      hue: number;
+      drift: number;
     }> = [];
 
-    for (let i = 0; i < 80; i++) {
-      inkParticles.push({
+    for (let i = 0; i < 40; i++) {
+      paperDust.push({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        size: Math.random() * 3 + 1,
-        speed: Math.random() * 0.5 + 0.2,
-        opacity: Math.random() * 0.4 + 0.2,
-        hue: Math.random() * 20 + 180, // Cyan-blue range
+        size: Math.random() * 2 + 1,
+        speed: Math.random() * 0.3 + 0.1,
+        opacity: Math.random() * 0.15 + 0.05,
+        drift: (Math.random() - 0.5) * 0.5,
       });
     }
 
-    // Floating data nodes
-    const dataNodes: Array<{
-      x: number;
-      y: number;
-      radius: number;
-      pulsePhase: number;
-      driftX: number;
-      driftY: number;
-    }> = [];
-
-    for (let i = 0; i < 15; i++) {
-      dataNodes.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        radius: Math.random() * 4 + 2,
-        pulsePhase: Math.random() * Math.PI * 2,
-        driftX: (Math.random() - 0.5) * 0.3,
-        driftY: (Math.random() - 0.5) * 0.3,
-      });
-    }
-
-    // Layer 3: Hologram Grid
-    let scanPulseX = -200;
-    const gridSpacing = 40;
     let time = 0;
 
-    // Animation loop
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      time += 0.01;
+      time += 0.005;
 
-      // Layer 3: Hologram Overlay - Animated Neon Grid
-      ctx.strokeStyle = "rgba(99, 232, 255, 0.12)";
-      ctx.lineWidth = 1;
-
-      // Vertical lines with wave distortion
-      for (let x = 0; x < canvas.width; x += gridSpacing) {
-        ctx.beginPath();
-        for (let y = 0; y < canvas.height; y += 10) {
-          const wave = Math.sin(time + y * 0.01) * 3;
-          if (y === 0) {
-            ctx.moveTo(x + wave, y);
-          } else {
-            ctx.lineTo(x + wave, y);
-          }
-        }
-        ctx.stroke();
-      }
-
-      // Horizontal lines with wave distortion
-      for (let y = 0; y < canvas.height; y += gridSpacing) {
-        ctx.beginPath();
-        for (let x = 0; x < canvas.width; x += 10) {
-          const wave = Math.sin(time + x * 0.01) * 3;
-          if (x === 0) {
-            ctx.moveTo(x, y + wave);
-          } else {
-            ctx.lineTo(x, y + wave);
-          }
-        }
-        ctx.stroke();
-      }
-
-      // Scan pulse (moving beam with enhanced glow)
-      scanPulseX += 3;
-      if (scanPulseX > canvas.width + 200) {
-        scanPulseX = -200;
-      }
-
-      const gradient = ctx.createLinearGradient(
-        scanPulseX - 150,
-        0,
-        scanPulseX + 150,
-        0
-      );
-      gradient.addColorStop(0, "rgba(99, 232, 255, 0)");
-      gradient.addColorStop(0.3, "rgba(99, 232, 255, 0.2)");
-      gradient.addColorStop(0.5, "rgba(99, 232, 255, 0.4)");
-      gradient.addColorStop(0.7, "rgba(99, 232, 255, 0.2)");
-      gradient.addColorStop(1, "rgba(99, 232, 255, 0)");
-
-      ctx.fillStyle = gradient;
-      ctx.fillRect(scanPulseX - 150, 0, 300, canvas.height);
-
-      // Layer 4: Enhanced Ink Dust Particles (cyan colored)
-      inkParticles.forEach((particle) => {
-        const glowIntensity = 0.3 + Math.sin(time * 2 + particle.x) * 0.2;
-        
-        // Outer glow
-        const glowGradient = ctx.createRadialGradient(
-          particle.x, particle.y, 0,
-          particle.x, particle.y, particle.size * 4
-        );
-        glowGradient.addColorStop(0, `hsla(${particle.hue}, 100%, 70%, ${particle.opacity * glowIntensity})`);
-        glowGradient.addColorStop(1, `hsla(${particle.hue}, 100%, 70%, 0)`);
-        
-        ctx.fillStyle = glowGradient;
-        ctx.beginPath();
-        ctx.arc(particle.x, particle.y, particle.size * 4, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Core particle
-        ctx.fillStyle = `hsla(${particle.hue}, 100%, 70%, ${particle.opacity})`;
+      // Subtle paper dust particles
+      paperDust.forEach((particle) => {
+        ctx.fillStyle = `rgba(139, 69, 19, ${particle.opacity})`;
         ctx.beginPath();
         ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
         ctx.fill();
 
-        // Move particle upward with slight horizontal drift
         particle.y -= particle.speed;
-        particle.x += Math.sin(particle.y * 0.01) * 0.5;
+        particle.x += particle.drift;
         
         if (particle.y < -10) {
           particle.y = canvas.height + 10;
           particle.x = Math.random() * canvas.width;
         }
-      });
-
-      // Floating data nodes with connections
-      dataNodes.forEach((node, i) => {
-        node.pulsePhase += 0.03;
-        const pulse = Math.sin(node.pulsePhase) * 0.5 + 0.5;
-        const currentRadius = node.radius * (1 + pulse * 0.5);
-
-        // Draw connections to nearby nodes
-        dataNodes.forEach((otherNode, j) => {
-          if (i < j) {
-            const dx = otherNode.x - node.x;
-            const dy = otherNode.y - node.y;
-            const distance = Math.sqrt(dx * dx + dy * dy);
-
-            if (distance < 200) {
-              const opacity = (1 - distance / 200) * 0.15;
-              ctx.strokeStyle = `rgba(99, 232, 255, ${opacity})`;
-              ctx.lineWidth = 1;
-              ctx.beginPath();
-              ctx.moveTo(node.x, node.y);
-              ctx.lineTo(otherNode.x, otherNode.y);
-              ctx.stroke();
-            }
-          }
-        });
-
-        // Draw node with glow
-        const nodeGlow = ctx.createRadialGradient(
-          node.x, node.y, 0,
-          node.x, node.y, currentRadius * 3
-        );
-        nodeGlow.addColorStop(0, `rgba(99, 232, 255, ${0.4 * pulse})`);
-        nodeGlow.addColorStop(1, "rgba(99, 232, 255, 0)");
-        
-        ctx.fillStyle = nodeGlow;
-        ctx.beginPath();
-        ctx.arc(node.x, node.y, currentRadius * 3, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = `rgba(99, 232, 255, ${0.6 + pulse * 0.4})`;
-        ctx.beginPath();
-        ctx.arc(node.x, node.y, currentRadius, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Drift movement
-        node.x += node.driftX;
-        node.y += node.driftY;
-
-        // Wrap around edges
-        if (node.x < -20) node.x = canvas.width + 20;
-        if (node.x > canvas.width + 20) node.x = -20;
-        if (node.y < -20) node.y = canvas.height + 20;
-        if (node.y > canvas.height + 20) node.y = -20;
       });
 
       requestAnimationFrame(animate);
@@ -223,100 +73,190 @@ export default function NeoBackground() {
     };
   }, []);
 
+  // Newspaper headline snippets
+  const headlines = [
+    "BREAKING NEWS",
+    "VERIFIED",
+    "TRUTH MATTERS",
+    "FACT CHECK",
+    "EDITORIAL",
+    "ANALYSIS",
+    "INVESTIGATION",
+    "REPORT",
+  ];
+
   return (
     <>
-      {/* Canvas for dynamic effects */}
+      {/* Canvas for subtle dust particles */}
       <canvas
         ref={canvasRef}
         className="fixed inset-0 pointer-events-none z-0"
-        style={{ opacity: 0.8 }}
+        style={{ opacity: 0.6 }}
       />
 
-      {/* Layer 1: Animated Floating Newspaper Sheets */}
-      <div className="fixed inset-0 pointer-events-none z-0">
-        {[1, 2, 3, 4, 5].map((i) => (
+      {/* Newspaper cutout shapes with torn edges */}
+      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        {/* Large cutout pieces */}
+        {[...Array(8)].map((_, i) => (
           <motion.div
-            key={i}
-            className="absolute w-[400px] h-[500px] border border-accent/10 backdrop-blur-sm"
+            key={`cutout-${i}`}
+            className="absolute bg-white/40 backdrop-blur-sm"
             style={{
-              background: "linear-gradient(135deg, rgba(99, 232, 255, 0.03) 0%, rgba(181, 156, 255, 0.02) 100%)",
-              top: `${Math.random() * 80}%`,
-              left: `${Math.random() * 80}%`,
+              width: `${200 + Math.random() * 300}px`,
+              height: `${150 + Math.random() * 200}px`,
+              top: `${Math.random() * 100}%`,
+              left: `${Math.random() * 100}%`,
+              transform: `rotate(${Math.random() * 30 - 15}deg)`,
+              clipPath: `polygon(
+                ${Math.random() * 5}% ${Math.random() * 5}%,
+                ${95 + Math.random() * 5}% ${Math.random() * 5}%,
+                ${98 + Math.random() * 2}% ${95 + Math.random() * 5}%,
+                ${Math.random() * 5}% ${98 + Math.random() * 2}%
+              )`,
+              boxShadow: `
+                2px 4px 12px rgba(0, 0, 0, 0.06),
+                4px 8px 20px rgba(0, 0, 0, 0.03)
+              `,
+              border: '1px solid rgba(139, 69, 19, 0.08)',
             }}
             animate={{
-              y: [0, -30, 0],
-              rotate: [0, 2, -2, 0],
+              y: [0, -15, 0],
+              rotate: [
+                Math.random() * 30 - 15,
+                Math.random() * 30 - 12,
+                Math.random() * 30 - 15,
+              ],
+              opacity: [0.3, 0.5, 0.3],
+            }}
+            transition={{
+              duration: 20 + Math.random() * 10,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: i * 2,
+            }}
+          >
+            {/* Newspaper text texture */}
+            <div className="absolute inset-0 opacity-30">
+              <div className="text-[8px] leading-tight text-gray-600 p-4 font-serif overflow-hidden">
+                {headlines[i % headlines.length].repeat(20)}
+              </div>
+            </div>
+          </motion.div>
+        ))}
+
+        {/* Small torn paper pieces */}
+        {[...Array(15)].map((_, i) => (
+          <motion.div
+            key={`small-${i}`}
+            className="absolute bg-amber-50/60"
+            style={{
+              width: `${40 + Math.random() * 80}px`,
+              height: `${30 + Math.random() * 60}px`,
+              top: `${Math.random() * 100}%`,
+              left: `${Math.random() * 100}%`,
+              transform: `rotate(${Math.random() * 360}deg)`,
+              clipPath: `polygon(
+                ${Math.random() * 10}% ${Math.random() * 10}%,
+                ${90 + Math.random() * 10}% ${Math.random() * 10}%,
+                ${95 + Math.random() * 5}% ${90 + Math.random() * 10}%,
+                ${Math.random() * 10}% ${95 + Math.random() * 5}%
+              )`,
+              boxShadow: '1px 2px 6px rgba(0, 0, 0, 0.04)',
+            }}
+            animate={{
+              x: [0, (Math.random() - 0.5) * 30],
+              y: [0, (Math.random() - 0.5) * 30],
+              rotate: [
+                Math.random() * 360,
+                Math.random() * 360 + 10,
+              ],
               opacity: [0.2, 0.4, 0.2],
             }}
             transition={{
-              duration: 15 + i * 2,
+              duration: 15 + Math.random() * 10,
               repeat: Infinity,
               ease: "easeInOut",
-              delay: i * 3,
+              delay: i * 1.5,
             }}
           />
         ))}
-      </div>
 
-      {/* Layer 2: Scrolling Headlines with accent color */}
-      <div className="fixed top-1/4 left-0 w-full pointer-events-none z-0 overflow-hidden">
-        <motion.div
-          className="whitespace-nowrap"
-          animate={{ x: [0, -2000] }}
-          transition={{
-            duration: 40,
-            repeat: Infinity,
-            ease: "linear",
-          }}
-        >
-          <span className="text-4xl font-serif text-accent/20 neon-text">
-            BREAKING NEWS • TRUTH VERIFIED • FACT CHECK COMPLETE • MISINFORMATION DETECTED • 
-            BREAKING NEWS • TRUTH VERIFIED • FACT CHECK COMPLETE • MISINFORMATION DETECTED •
-          </span>
-        </motion.div>
-      </div>
-
-      <div className="fixed top-2/3 left-0 w-full pointer-events-none z-0 overflow-hidden">
-        <motion.div
-          className="whitespace-nowrap"
-          animate={{ x: [-2000, 0] }}
-          transition={{
-            duration: 35,
-            repeat: Infinity,
-            ease: "linear",
-          }}
-        >
-          <span className="text-3xl font-serif text-accent/15">
-            EDITORIAL REVIEW • AI ANALYSIS • SOURCE VERIFICATION • DATA INTEGRITY • 
-            EDITORIAL REVIEW • AI ANALYSIS • SOURCE VERIFICATION • DATA INTEGRITY •
-          </span>
-        </motion.div>
-      </div>
-
-      {/* Floating glitch text fragments */}
-      <div className="fixed inset-0 pointer-events-none z-0">
-        {["VERIFY", "TRUTH", "DATA", "SCAN", "FACT"].map((text, i) => (
+        {/* Newspaper text snippets */}
+        {headlines.map((headline, i) => (
           <motion.div
-            key={text}
-            className="absolute text-accent/30 font-mono text-xs font-bold"
+            key={`headline-${i}`}
+            className="absolute font-serif text-gray-800/20 font-bold whitespace-nowrap"
             style={{
-              top: `${20 + i * 15}%`,
-              left: `${10 + i * 20}%`,
+              fontSize: `${16 + Math.random() * 12}px`,
+              top: `${10 + i * 12}%`,
+              left: `${Math.random() * 80}%`,
+              transform: `rotate(${Math.random() * 10 - 5}deg)`,
+              textShadow: '1px 1px 2px rgba(255, 255, 255, 0.8)',
             }}
             animate={{
-              opacity: [0, 0.5, 0],
-              y: [0, -100],
-              x: [0, Math.random() * 50 - 25],
+              x: [-100, window.innerWidth + 100],
+              opacity: [0, 0.3, 0.3, 0],
             }}
             transition={{
-              duration: 8,
+              duration: 40 + i * 5,
               repeat: Infinity,
-              delay: i * 2,
-              ease: "easeOut",
+              ease: "linear",
+              delay: i * 3,
             }}
           >
-            {text}
+            {headline}
           </motion.div>
+        ))}
+
+        {/* Decorative lines like ruled paper */}
+        <svg className="absolute inset-0 w-full h-full opacity-[0.03]">
+          <defs>
+            <pattern
+              id="ruled-lines"
+              x="0"
+              y="0"
+              width="100%"
+              height="30"
+              patternUnits="userSpaceOnUse"
+            >
+              <line
+                x1="0"
+                y1="29"
+                x2="100%"
+                y2="29"
+                stroke="rgba(139, 69, 19, 0.3)"
+                strokeWidth="1"
+              />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#ruled-lines)" />
+        </svg>
+
+        {/* Corner fold effects on some cutouts */}
+        {[...Array(4)].map((_, i) => (
+          <motion.div
+            key={`fold-${i}`}
+            className="absolute"
+            style={{
+              width: '150px',
+              height: '150px',
+              top: `${20 + i * 25}%`,
+              right: `${10 + i * 20}%`,
+              background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0%, transparent 50%)',
+              clipPath: 'polygon(0 0, 100% 0, 0 100%)',
+              boxShadow: '-2px 2px 8px rgba(0, 0, 0, 0.08)',
+            }}
+            animate={{
+              opacity: [0.2, 0.4, 0.2],
+              scale: [1, 1.05, 1],
+            }}
+            transition={{
+              duration: 12,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: i * 2,
+            }}
+          />
         ))}
       </div>
     </>
