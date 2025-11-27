@@ -1,0 +1,133 @@
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background hexagon (AI logic) -->
+  <path d="M100 20 L160 55 L160 125 L100 160 L40 125 L40 55 Z" 
+        stroke="#F5F3EE" 
+        stroke-width="3" 
+        fill="none" 
+        opacity="0.8"/>
+  
+  <!-- Torn newspaper edge effect (left side) -->
+  <path d="M 35 50 L 38 52 L 36 54 L 39 57 L 37 60 L 40 63 L 38 66 L 41 69 L 39 72 L 42 75 L 40 78 L 43 81 L 41 84 L 44 87 L 42 90 L 45 93 L 43 96 L 46 99 L 44 102 L 47 105 L 45 108 L 48 111 L 46 114 L 49 117 L 47 120 L 50 123 L 48 126 L 40 125" 
+        fill="#0B1220" 
+        opacity="0.4"/>
+  
+  <!-- Torn newspaper edge effect (right side) -->
+  <path d="M 165 50 L 162 52 L 164 54 L 161 57 L 163 60 L 160 63 L 162 66 L 159 69 L 161 72 L 158 75 L 160 78 L 157 81 L 159 84 L 156 87 L 158 90 L 155 93 L 157 96 L 154 99 L 156 102 L 153 105 L 155 108 L 152 111 L 154 114 L 151 117 L 153 120 L 150 123 L 152 126 L 160 125" 
+        fill="#0B1220" 
+        opacity="0.4"/>
+  
+  <!-- Central eye/lens element -->
+  <circle cx="100" cy="90" r="35" 
+          stroke="#F5F3EE" 
+          stroke-width="2.5" 
+          fill="none"/>
+  
+  <!-- Inner eye iris -->
+  <circle cx="100" cy="90" r="20" 
+          fill="#F5F3EE" 
+          opacity="0.3"/>
+  
+  <!-- Pupil/scanner -->
+  <circle cx="100" cy="90" r="10" 
+          fill="#F5F3EE" 
+          opacity="0.9">
+    <animate attributeName="r" 
+             values="10;12;10" 
+             dur="2s" 
+             repeatCount="indefinite"/>
+  </circle>
+  
+  <!-- Scanning lines (left to right) -->
+  <line x1="65" y1="90" x2="85" y2="90" 
+        stroke="#FFDCA6" 
+        stroke-width="1" 
+        opacity="0.7">
+    <animate attributeName="x1" 
+             values="65;70;65" 
+             dur="1.5s" 
+             repeatCount="indefinite"/>
+    <animate attributeName="x2" 
+             values="85;90;85" 
+             dur="1.5s" 
+             repeatCount="indefinite"/>
+  </line>
+  
+  <line x1="115" y1="90" x2="135" y2="90" 
+        stroke="#FFDCA6" 
+        stroke-width="1" 
+        opacity="0.7">
+    <animate attributeName="x1" 
+             values="115;110;115" 
+             dur="1.5s" 
+             repeatCount="indefinite"/>
+    <animate attributeName="x2" 
+             values="135;130;135" 
+             dur="1.5s" 
+             repeatCount="indefinite"/>
+  </line>
+  
+  <!-- Corner accent marks (newspaper print marks) -->
+  <line x1="45" y1="60" x2="55" y2="60" 
+        stroke="#FFDCA6" 
+        stroke-width="2"/>
+  <line x1="45" y1="60" x2="45" y2="70" 
+        stroke="#FFDCA6" 
+        stroke-width="2"/>
+  
+  <line x1="155" y1="60" x2="145" y2="60" 
+        stroke="#FFDCA6" 
+        stroke-width="2"/>
+  <line x1="155" y1="60" x2="155" y2="70" 
+        stroke="#FFDCA6" 
+        stroke-width="2"/>
+  
+  <line x1="45" y1="120" x2="55" y2="120" 
+        stroke="#FFDCA6" 
+        stroke-width="2"/>
+  <line x1="45" y1="120" x2="45" y2="110" 
+        stroke="#FFDCA6" 
+        stroke-width="2"/>
+  
+  <line x1="155" y1="120" x2="145" y2="120" 
+        stroke="#FFDCA6" 
+        stroke-width="2"/>
+  <line x1="155" y1="120" x2="155" y2="110" 
+        stroke="#FFDCA6" 
+        stroke-width="2"/>
+  
+  <!-- Wordmark -->
+  <text x="100" y="175" 
+        font-family="'Libre Baskerville', serif" 
+        font-size="18" 
+        font-weight="700" 
+        text-anchor="middle" 
+        fill="#F5F3EE" 
+        letter-spacing="2">
+    VERIQUANT
+  </text>
+  
+  <!-- Tagline -->
+  <text x="100" y="190" 
+        font-family="'Inter', sans-serif" 
+        font-size="8" 
+        font-weight="500" 
+        text-anchor="middle" 
+        fill="#8A9AAE" 
+        letter-spacing="1">
+    TRUTH THROUGH TECHNOLOGY
+  </text>
+  
+  <!-- Subtle glow filter -->
+  <defs>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1.5" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Apply glow to main elements -->
+  <use href="#" filter="url(#glow)"/>
+</svg>
