@@ -1,65 +1,65 @@
 "use client";
 
+import { motion } from "framer-motion";
 import Link from "next/link";
-import { Newspaper } from "lucide-react";
 
 export default function Masthead() {
   return (
-    <header className="border-b-4 border-foreground bg-background/95 backdrop-blur-sm sticky top-0 z-50 paper-texture">
+    <header className="border-b-4 border-accent/30 bg-secondary/30 relative z-20">
       <div className="container mx-auto px-4 py-6">
         <div className="flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-3 group">
-            <Newspaper className="w-8 h-8 transition-transform group-hover:scale-110" />
-            <div>
-              <h1 className="text-3xl font-bold editorial-serif tracking-tight">
-                VERIQUANT
-              </h1>
-              <p className="text-xs byline text-muted-foreground">
-                Truth through Technology
+          <Link href="/">
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6 }}
+            >
+              <h1 className="headline-lg text-accent neon-text">VERIQUANT</h1>
+              <p className="byline text-xs text-muted-foreground mt-1">
+                TRUTH THROUGH TECHNOLOGY
               </p>
-            </div>
+            </motion.div>
           </Link>
           
-          <nav className="hidden md:flex items-center gap-6">
-            <Link
-              href="/analyze"
-              className="byline text-xs hover:text-accent transition-colors"
-            >
-              Analyze
+          <nav className="flex items-center gap-6">
+            <Link href="/analyze">
+              <motion.span
+                whileHover={{ scale: 1.05 }}
+                className="editorial-sans text-sm font-semibold text-foreground hover:text-accent transition-colors"
+              >
+                Analyze
+              </motion.span>
             </Link>
-            <Link
-              href="/history"
-              className="byline text-xs hover:text-accent transition-colors"
-            >
-              Archives
+            
+            <Link href="/history">
+              <motion.span
+                whileHover={{ scale: 1.05 }}
+                className="editorial-sans text-sm font-semibold text-foreground hover:text-accent transition-colors"
+              >
+                History
+              </motion.span>
             </Link>
-            <Link
-              href="/team"
-              className="byline text-xs hover:text-accent transition-colors"
-            >
-              Editorial Board
+            
+            <Link href="/team">
+              <motion.span
+                whileHover={{ scale: 1.05 }}
+                className="editorial-sans text-sm font-semibold text-foreground hover:text-accent transition-colors"
+              >
+                Team
+              </motion.span>
             </Link>
-            <Link
-              href="/admin"
-              className="byline text-xs hover:text-accent transition-colors"
-            >
-              Dashboard
+            
+            <Link href="/ui-kit">
+              <motion.span
+                whileHover={{ scale: 1.05 }}
+                className="editorial-sans text-sm font-semibold text-accent hover:text-accent/80 transition-colors"
+              >
+                UI Kit
+              </motion.span>
             </Link>
           </nav>
-          
-          <div className="flex items-center gap-2">
-            <time className="text-xs byline text-muted-foreground hidden sm:block">
-              {new Date().toLocaleDateString("en-US", {
-                weekday: "long",
-                year: "numeric",
-                month: "long",
-                day: "numeric",
-              })}
-            </time>
-          </div>
         </div>
       </div>
-      <div className="h-1 bg-gradient-to-r from-[var(--editorial-red)] via-[var(--editorial-blue)] to-[var(--editorial-gold)]" />
     </header>
   );
 }
