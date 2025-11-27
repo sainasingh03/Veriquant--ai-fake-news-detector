@@ -48,15 +48,6 @@ export default function Masthead() {
                 Team
               </motion.span>
             </Link>
-            
-            <Link href="/ui-kit">
-              <motion.span
-                whileHover={{ scale: 1.05 }}
-                className="editorial-sans text-sm font-semibold text-accent hover:text-accent/80 transition-colors"
-              >
-                UI Kit
-              </motion.span>
-            </Link>
           </nav>
         </div>
       </div>
