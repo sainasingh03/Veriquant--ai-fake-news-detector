@@ -27,7 +27,7 @@ const TEAM_MEMBERS = [
     email: "farhan.ansari@veriquant.ai",
     linkedin: "https://linkedin.com/in/farhanansari",
     twitter: "@farhanansari",
-    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/WhatsApp-Image-2025-11-27-at-20.53.45_15c22bc6-1764954232928.jpg?width=8000&height=8000&resize=contain",
+    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/WhatsApp-Image-2025-12-05-at-22.51.40_904332ed-1764955294929.jpg?width=8000&height=8000&resize=contain",
   },
   {
     id: 3,
