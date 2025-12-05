@@ -1,12 +1,16 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 
 export default function NeoBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [windowWidth, setWindowWidth] = useState(2000); // Default for SSR
 
   useEffect(() => {
+    // Set actual window width on client
+    setWindowWidth(window.innerWidth);
+    
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -16,6 +20,7 @@ export default function NeoBackground() {
     const resize = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
+      setWindowWidth(window.innerWidth);
     };
     resize();
     window.addEventListener("resize", resize);
@@ -194,7 +199,7 @@ export default function NeoBackground() {
               textShadow: '1px 1px 2px rgba(255, 255, 255, 0.8)',
             }}
             animate={{
-              x: [-100, window.innerWidth + 100],
+              x: [-100, windowWidth + 100],
               opacity: [0, 0.3, 0.3, 0],
             }}
             transition={{
