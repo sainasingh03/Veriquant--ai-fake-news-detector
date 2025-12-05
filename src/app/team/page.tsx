@@ -16,7 +16,7 @@ const TEAM_MEMBERS = [
     email: "saina.singh@veriquant.ai",
     linkedin: "https://linkedin.com/in/sainasingh",
     twitter: "@sainasingh",
-    image: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&h=400&fit=crop",
+    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/sainasingh-1764954205801.jpg?width=8000&height=8000&resize=contain",
   },
   {
     id: 2,
@@ -27,7 +27,7 @@ const TEAM_MEMBERS = [
     email: "farhan.ansari@veriquant.ai",
     linkedin: "https://linkedin.com/in/farhanansari",
     twitter: "@farhanansari",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop",
+    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/WhatsApp-Image-2025-11-27-at-20.53.45_15c22bc6-1764954232928.jpg?width=8000&height=8000&resize=contain",
   },
   {
     id: 3,
@@ -38,7 +38,7 @@ const TEAM_MEMBERS = [
     email: "iqra.siqqique@veriquant.ai",
     linkedin: "https://linkedin.com/in/iqrasiqqique",
     twitter: "@iqrasiqqique",
-    image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop",
+    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/WhatsApp-Image-2025-12-05-at-22.38.00_ae2efdc8-1764955006343.jpg?width=8000&height=8000&resize=contain",
   },
   {
     id: 4,
@@ -49,7 +49,7 @@ const TEAM_MEMBERS = [
     email: "yogita.tiwari@veriquant.ai",
     linkedin: "https://linkedin.com/in/yogitatiwari",
     twitter: "@yogitatiwari",
-    image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop",
+    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/WhatsApp-Image-2025-12-05-at-22.45.25_9b0d1f9b-1764954966049.jpg?width=8000&height=8000&resize=contain",
   },
   {
     id: 5,
@@ -60,7 +60,7 @@ const TEAM_MEMBERS = [
     email: "shreya.pal@veriquant.ai",
     linkedin: "https://linkedin.com/in/shreyapal",
     twitter: "@shreyapal",
-    image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&h=400&fit=crop",
+    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/WhatsApp-Image-2025-11-27-at-21.08.22_ba6cf5f6-1764954244810.jpg?width=8000&height=8000&resize=contain",
   },
 ];
 
