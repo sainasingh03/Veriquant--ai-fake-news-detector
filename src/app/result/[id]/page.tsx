@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowLeft, Download, Share2, Flag } from "lucide-react";
+import { ArrowLeft, Download, Share2, Flag, FileText } from "lucide-react";
 import Link from "next/link";
 import Masthead from "@/components/editorial/Masthead";
 import PaperCard from "@/components/editorial/PaperCard";
