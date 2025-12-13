@@ -281,6 +281,80 @@ export default function ResultPage({ params }: { params: Promise<{ id: string }>
                   </ul>
                 </div>
 
+                {analysis.metadata.verificationSources && analysis.metadata.verificationSources.length > 0 && (
+                  <div className="mt-8 p-6 bg-secondary/20 border border-border rounded">
+                    <div className="flex items-center gap-2 mb-4">
+                      <ShieldCheck className="w-5 h-5 text-accent" />
+                      <h3 className="headline-md text-lg">Verified Sources</h3>
+                      <span className="ml-auto text-sm text-muted-foreground">
+                        {analysis.metadata.verificationSources.length} sources checked
+                      </span>
+                    </div>
+                    <div className="space-y-4">
+                      {analysis.metadata.verificationSources.map((source, i) => (
+                        <motion.div
+                          key={i}
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ delay: i * 0.05 }}
+                          className="p-4 bg-background rounded border border-border hover:border-accent transition-colors"
+                        >
+                          <div className="flex items-start justify-between gap-3 mb-2">
+                            <div className="flex-1">
+                              <div className="flex items-center gap-2 mb-1">
+                                <span className="byline text-xs px-2 py-0.5 bg-accent/20 text-accent uppercase">
+                                  {source.type}
+                                </span>
+                                <span className="text-xs text-muted-foreground">
+                                  {Math.round(source.reliability * 100)}% reliable
+                                </span>
+                                {source.agreesWithClaim ? (
+                                  <span className="text-xs px-2 py-0.5 bg-green-500/20 text-green-600 rounded">
+                                    Supports Claim
+                                  </span>
+                                ) : (
+                                  <span className="text-xs px-2 py-0.5 bg-red-500/20 text-red-600 rounded">
+                                    Contradicts
+                                  </span>
+                                )}
+                              </div>
+                              <h4 className="font-bold text-sm mb-1">{source.title}</h4>
+                              <p className="text-sm text-muted-foreground editorial-sans">{source.summary}</p>
+                            </div>
+                          </div>
+                          {source.url && (
+                            <a
+                              href={source.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-xs text-accent hover:underline break-all"
+                            >
+                              {source.url}
+                            </a>
+                          )}
+                        </motion.div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {analysis.metadata.detectedIssues && analysis.metadata.detectedIssues.length > 0 && (
+                  <div className="mt-6 p-6 bg-yellow-500/10 border-l-4 border-yellow-500 rounded">
+                    <div className="flex items-center gap-2 mb-3">
+                      <AlertTriangle className="w-5 h-5 text-yellow-600" />
+                      <h4 className="headline-md text-base">Detected Issues</h4>
+                    </div>
+                    <ul className="space-y-2">
+                      {analysis.metadata.detectedIssues.map((issue, i) => (
+                        <li key={i} className="flex items-start gap-2 text-sm editorial-sans">
+                          <span className="text-yellow-600 mt-1">⚠</span>
+                          <span>{issue}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
                 <div className="mt-6 p-4 bg-accent/10 border-l-4 border-accent">
                   <h4 className="byline text-sm mb-2">Editorial Recommendation</h4>
                   <p className="editorial-sans text-sm">{analysis.recommendation}</p>
