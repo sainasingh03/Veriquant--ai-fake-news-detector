@@ -53,7 +53,7 @@ export async function POST(request: NextRequest) {
       ? trimmedText.substring(0, 60) + '...' 
       : trimmedText || 'Text Analysis';
 
-    const analysisResult = analyzeText(trimmedText);
+    const analysisResult = await analyzeText(trimmedText);
     const timestamp = new Date().toISOString();
 
     const newAnalysis = await db.insert(analyses)
@@ -74,6 +74,8 @@ export async function POST(request: NextRequest) {
           linguisticAnalysis: analysisResult.linguisticAnalysis,
           sourceCredibility: analysisResult.sourceCredibility,
           verdictType: analysisResult.verdict,
+          verificationSources: analysisResult.verificationSources || [],
+          detectedIssues: analysisResult.detectedIssues || [],
         },
         status: 'completed',
         adminNotes: null,
