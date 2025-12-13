@@ -36,6 +36,15 @@ interface AnalysisData {
       factors: string[];
     };
     verdictType?: string;
+    verificationSources?: {
+      type: 'google' | 'wikipedia' | 'news' | 'government' | 'academic';
+      title: string;
+      url: string;
+      summary: string;
+      reliability: number;
+      agreesWithClaim: boolean;
+    }[];
+    detectedIssues?: string[];
   };
   evidence: {
     id: number;
