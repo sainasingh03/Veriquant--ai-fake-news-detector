@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/db';
-import { analyses } from '@/db/schema';
+import { analyses, evidence as evidenceTable } from '@/db/schema';
 import jwt from 'jsonwebtoken';
+import { analyzeText, mapVerdictToLegacy } from '@/lib/analyzer';
 
 const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key-change-in-production';
 
@@ -9,31 +10,6 @@ interface JWTPayload {
   userId: number;
   email: string;
   [key: string]: any;
-}
-
-function generateMockAnalysis(text: string) {
-  const verdicts = ['verified', 'disputed', 'unverified', 'mixed'];
-  const verdict = verdicts[Math.floor(Math.random() * verdicts.length)];
-  const confidence = Math.random() * 0.35 + 0.6; // Random between 0.6 and 0.95
-
-  const findingsCount = Math.floor(Math.random() * 3) + 2; // 2-4 findings
-  const keyFindings = Array.from({ length: findingsCount }, (_, i) => 
-    `Finding ${i + 1}: Analysis point regarding the provided text content`
-  );
-
-  const recommendations: Record<string, string> = {
-    verified: 'The content appears to be factually accurate based on available evidence. Consider cross-referencing with primary sources for complete verification.',
-    disputed: 'Significant concerns identified with the accuracy of this content. Multiple conflicting sources found. Further investigation recommended.',
-    unverified: 'Insufficient evidence available to confirm or dispute the claims made. Additional fact-checking from reliable sources is recommended.',
-    mixed: 'The content contains both accurate and questionable elements. Some claims are verified while others require further substantiation.'
-  };
-
-  return {
-    verdict,
-    confidence: Math.round(confidence * 100) / 100,
-    keyFindings,
-    recommendation: recommendations[verdict]
-  };
 }
 
 function extractUserId(request: NextRequest): number | null {
@@ -77,7 +53,7 @@ export async function POST(request: NextRequest) {
       ? trimmedText.substring(0, 60) + '...' 
       : trimmedText || 'Text Analysis';
 
-    const mockAnalysis = generateMockAnalysis(trimmedText);
+    const analysisResult = analyzeText(trimmedText);
     const timestamp = new Date().toISOString();
 
     const newAnalysis = await db.insert(analyses)
@@ -86,27 +62,54 @@ export async function POST(request: NextRequest) {
         type: 'text',
         inputContent: trimmedText,
         title: title,
-        verdict: mockAnalysis.verdict,
-        confidence: mockAnalysis.confidence,
+        verdict: mapVerdictToLegacy(analysisResult.verdict),
+        confidence: analysisResult.confidence,
         content: trimmedText,
-        keyFindings: mockAnalysis.keyFindings,
-        recommendation: mockAnalysis.recommendation,
+        keyFindings: analysisResult.keyFindings,
+        recommendation: analysisResult.recommendation,
         metadata: {
           analyzedAt: timestamp,
-          method: 'text_analysis',
-          contentLength: trimmedText.length
+          method: 'nlp_analysis',
+          contentLength: trimmedText.length,
+          linguisticAnalysis: analysisResult.linguisticAnalysis,
+          sourceCredibility: analysisResult.sourceCredibility,
+          verdictType: analysisResult.verdict,
         },
-        status: 'pending',
+        status: 'completed',
         adminNotes: null,
         createdAt: timestamp,
         updatedAt: timestamp
       })
       .returning();
 
-    return NextResponse.json(newAnalysis[0], { status: 201 });
+    const analysisId = newAnalysis[0].id;
+
+    if (analysisResult.evidence.length > 0) {
+      await db.insert(evidenceTable)
+        .values(
+          analysisResult.evidence.map(ev => ({
+            analysisId,
+            type: ev.type,
+            title: ev.title,
+            description: ev.description,
+            url: ev.url || null,
+            author: ev.author || null,
+            date: ev.date || null,
+            reliability: ev.reliability,
+            createdAt: timestamp,
+          }))
+        );
+    }
+
+    return NextResponse.json({
+      ...newAnalysis[0],
+      evidence: analysisResult.evidence,
+      linguisticAnalysis: analysisResult.linguisticAnalysis,
+      sourceCredibility: analysisResult.sourceCredibility,
+    }, { status: 201 });
 
   } catch (error) {
-    console.error('POST /api/analyses error:', error);
+    console.error('POST /api/analyze/text error:', error);
     
     if (error instanceof SyntaxError) {
       return NextResponse.json(
