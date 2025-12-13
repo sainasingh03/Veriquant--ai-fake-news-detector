@@ -304,9 +304,45 @@ function analyzeAgreement(claim: string, sourceContent: string): boolean {
 }
 
 async function searchWeb(query: string): Promise<Array<{ title: string; url: string; content: string }>> {
-  // This is a placeholder that will be replaced with actual Web_Search integration
-  // For now, return empty array to avoid errors
-  return [];
+  try {
+    // Make a request to search API endpoint
+    const response = await fetch(`https://api.duckduckgo.com/?q=${encodeURIComponent(query)}&format=json&no_html=1&skip_disambig=1`);
+    
+    if (!response.ok) {
+      console.error('Search API error:', response.statusText);
+      return [];
+    }
+
+    const data = await response.json();
+    const results: Array<{ title: string; url: string; content: string }> = [];
+
+    // Parse DuckDuckGo results
+    if (data.RelatedTopics && Array.isArray(data.RelatedTopics)) {
+      for (const topic of data.RelatedTopics.slice(0, 5)) {
+        if (topic.FirstURL && topic.Text) {
+          results.push({
+            title: topic.Text.split(' - ')[0] || topic.Text.substring(0, 100),
+            url: topic.FirstURL,
+            content: topic.Text,
+          });
+        }
+      }
+    }
+
+    // Also check Abstract
+    if (data.Abstract && data.AbstractURL) {
+      results.unshift({
+        title: data.Heading || 'Main Result',
+        url: data.AbstractURL,
+        content: data.Abstract,
+      });
+    }
+
+    return results;
+  } catch (error) {
+    console.error('Web search error:', error);
+    return [];
+  }
 }
 
 function countPatternMatches(text: string, patterns: RegExp[]): number {
