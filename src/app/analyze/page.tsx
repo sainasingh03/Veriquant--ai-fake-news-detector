@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FileText, Link as LinkIcon, Image as ImageIcon, Loader2, Sparkles } from "lucide-react";
+import { FileText, Link as LinkIcon, Image as ImageIcon, Loader2, Sparkles, AlertCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
 import Masthead from "@/components/editorial/Masthead";
 import PaperCard from "@/components/editorial/PaperCard";
@@ -21,16 +21,51 @@ export default function AnalyzePage() {
   const [urlInput, setUrlInput] = useState("");
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const handleAnalyze = async () => {
     setIsAnalyzing(true);
+    setError(null);
     
-    // Simulate analysis
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    
-    // Generate mock ID and redirect to result page
-    const mockId = Math.random().toString(36).substring(7);
-    router.push(`/result/${mockId}`);
+    try {
+      let response;
+      
+      if (mode === "text") {
+        response = await fetch("/api/analyze/text", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text: textInput }),
+        });
+      } else if (mode === "url") {
+        response = await fetch("/api/analyze/url", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url: urlInput }),
+        });
+      } else if (mode === "image" && imageFile) {
+        const formData = new FormData();
+        formData.append("image", imageFile);
+        response = await fetch("/api/analyze/image", {
+          method: "POST",
+          body: formData,
+        });
+      }
+
+      if (!response) {
+        throw new Error("No input provided");
+      }
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || "Analysis failed");
+      }
+
+      const result = await response.json();
+      router.push(`/result/${result.id}`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "An error occurred during analysis");
+      setIsAnalyzing(false);
+    }
   };
 
   const canAnalyze = () => {
@@ -58,6 +93,18 @@ export default function AnalyzePage() {
               Submit text, URLs, or images for comprehensive fact-checking analysis
             </p>
           </div>
+
+          {/* Error Alert */}
+          {error && (
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="mb-6 p-4 bg-destructive/10 border border-destructive/50 rounded flex items-center gap-3"
+            >
+              <AlertCircle className="w-5 h-5 text-destructive" />
+              <p className="text-sm editorial-sans text-destructive">{error}</p>
+            </motion.div>
+          )}
 
           {/* Analysis Card */}
           <PaperCard variant="elevated" className="p-8">
